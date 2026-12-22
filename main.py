@@ -1,22 +1,19 @@
-"""The printer's excuse: boarding pass, 5:58, six months of warnings.
-
-A specific machine with a specific grudge -- the empty-tray light
-was ignored until panic became the only language left.
-"""
-
-import os
+from pathlib import Path
 
 LINE = (
-    "I ate your boarding pass at 5:58 because you ignored my "
-    "empty-tray light for six months. Panic, apparently, is the "
-    "only language you read."
+    "Sorry I jammed on your boarding pass at 6 a.m.; you ignored my "
+    "low-toner warnings for six months, and panic is the only "
+    "language you ever listen to."
 )
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+def main():
+    try:
+        output_dir = Path("/output")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    except OSError:
+        Path("entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
